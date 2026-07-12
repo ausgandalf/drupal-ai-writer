@@ -1,0 +1,7 @@
+services:
+  ai_writer.openai_client:
+    class: Drupal\ai_writer\Service\OpenAiClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@logger.factory'

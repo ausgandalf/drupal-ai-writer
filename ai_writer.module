@@ -1,0 +1,88 @@
+<?php
+
+/**
+ * @file
+ * AI Writer — injects an OpenAI-powered assistant into node add/edit forms.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_help().
+ */
+function ai_writer_help($route_name, RouteMatchInterface $route_match) {
+  if ($route_name === 'help.page.ai_writer') {
+    $output = '<h3>' . t('About') . '</h3>';
+    $output .= '<p>' . t('AI Writer adds a writing assistant to content add/edit forms. Enter an instruction such as "Write a short article about the recent slap-fight results between Maharabali and Blahblah", click Generate, and the draft is placed into the body editor.') . '</p>';
+    $output .= '<p>' . t('Configure the OpenAI API key and model on the <a href=":url">AI Writer settings page</a>.', [':url' => Url::fromRoute('ai_writer.settings')->toString()]) . '</p>';
+    return $output;
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for node forms.
+ *
+ * Adds the AI Writer assistant to every node add/edit form for users with the
+ * "use ai writer" permission.
+ */
+function ai_writer_form_node_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if (!\Drupal::currentUser()->hasPermission('use ai writer')) {
+    return;
+  }
+
+  $configured = \Drupal::service('ai_writer.openai_client')->isConfigured();
+
+  $form['ai_writer'] = [
+    '#type' => 'details',
+    '#title' => t('✨ AI Writer'),
+    '#open' => TRUE,
+    '#weight' => -50,
+    '#attributes' => ['class' => ['ai-writer']],
+  ];
+
+  if (!$configured) {
+    $form['ai_writer']['#open'] = FALSE;
+    $form['ai_writer']['notice'] = [
+      '#markup' => '<p>' . t('AI Writer is not configured yet. An administrator needs to add an OpenAI API key on the <a href=":url">settings page</a>.', [
+        ':url' => Url::fromRoute('ai_writer.settings')->toString(),
+      ]) . '</p>',
+    ];
+    return;
+  }
+
+  $form['ai_writer']['ai_writer_prompt'] = [
+    '#type' => 'textarea',
+    '#title' => t('What should the AI write?'),
+    '#description' => t('Describe the content you want. The generated draft will be inserted into the body editor below.'),
+    '#rows' => 3,
+    '#attributes' => [
+      'class' => ['ai-writer__prompt'],
+      'placeholder' => t('e.g. Write a 300-word news article about the recent slap-fight result between Maharabali and Blahblah.'),
+    ],
+  ];
+
+  $form['ai_writer']['ai_writer_generate'] = [
+    '#type' => 'button',
+    '#value' => t('Generate draft'),
+    '#attributes' => [
+      'class' => ['ai-writer__generate'],
+      // Keep this button out of the normal form submission cycle.
+      'formnovalidate' => 'formnovalidate',
+    ],
+    // Prevent this from acting as a real submit / AJAX callback.
+    '#limit_validation_errors' => [],
+  ];
+
+  $form['ai_writer']['ai_writer_status'] = [
+    '#type' => 'container',
+    '#attributes' => ['class' => ['ai-writer__status'], 'aria-live' => 'polite'],
+  ];
+
+  $form['#attached']['library'][] = 'ai_writer/assistant';
+  $form['#attached']['drupalSettings']['aiWriter'] = [
+    'generateUrl' => Url::fromRoute('ai_writer.generate')->toString(),
+    'tokenUrl' => Url::fromRoute('system.csrftoken')->toString(),
+  ];
+}

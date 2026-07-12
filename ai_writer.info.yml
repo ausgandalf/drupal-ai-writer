@@ -1,0 +1,9 @@
+name: 'AI Writer'
+type: module
+description: 'Adds an OpenAI-powered writing assistant to node add/edit forms. Type a command and drop the generated draft straight into the body editor.'
+core_version_requirement: ^10 || ^11
+package: ausgandalf.drupal
+version: '1.0.0'
+configure: ai_writer.settings
+dependencies:
+  - drupal:node

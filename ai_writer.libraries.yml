@@ -1,0 +1,11 @@
+assistant:
+  version: 1.0.0
+  css:
+    theme:
+      css/ai_writer.css: {}
+  js:
+    js/ai_writer.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

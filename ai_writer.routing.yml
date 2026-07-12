@@ -1,0 +1,16 @@
+ai_writer.settings:
+  path: '/admin/config/content/ai-writer'
+  defaults:
+    _form: '\Drupal\ai_writer\Form\AiWriterSettingsForm'
+    _title: 'AI Writer settings'
+  requirements:
+    _permission: 'administer ai writer'
+
+ai_writer.generate:
+  path: '/ai-writer/generate'
+  defaults:
+    _controller: '\Drupal\ai_writer\Controller\AiWriterController::generate'
+  methods: [POST]
+  requirements:
+    _permission: 'use ai writer'
+    _csrf_request_header_token: 'TRUE'

@@ -1,0 +1,8 @@
+administer ai writer:
+  title: 'Administer AI Writer'
+  description: 'Configure the OpenAI API key and model used by AI Writer.'
+  restrict access: true
+
+use ai writer:
+  title: 'Use AI Writer'
+  description: 'Use the AI Writer assistant on content add/edit forms to generate drafts.'

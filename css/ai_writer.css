@@ -1,0 +1,59 @@
+/**
+ * @file
+ * Styling for the AI Writer assistant on node forms.
+ */
+
+.ai-writer {
+  border: 1px solid #d4c5f0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #faf7ff 0%, #f4f0fb 100%);
+}
+
+.ai-writer > summary {
+  font-weight: 700;
+}
+
+.ai-writer__prompt {
+  width: 100%;
+}
+
+.ai-writer__generate {
+  margin-top: 0.5rem;
+}
+
+.ai-writer__status {
+  margin-top: 0.75rem;
+  min-height: 1.25em;
+  font-size: 0.9rem;
+}
+
+.ai-writer__status--loading {
+  color: #5a3fa0;
+}
+
+.ai-writer__status--loading::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+  border: 2px solid #b9a5e6;
+  border-top-color: #5a3fa0;
+  border-radius: 50%;
+  animation: ai-writer-spin 0.7s linear infinite;
+}
+
+.ai-writer__status--success {
+  color: #1a7f37;
+}
+
+.ai-writer__status--error {
+  color: #b32d0f;
+}
+
+@keyframes ai-writer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

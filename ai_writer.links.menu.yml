@@ -1,0 +1,6 @@
+ai_writer.settings:
+  title: 'AI Writer'
+  description: 'Configure the OpenAI API key and model for the AI Writer assistant.'
+  parent: system.admin_config_content
+  route_name: ai_writer.settings
+  weight: 50
