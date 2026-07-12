@@ -1,0 +1,9 @@
+{
+  "name": "drupal/ai_writer",
+  "type": "drupal-module",
+  "description": "OpenAI-powered writing assistant for Drupal — generate draft content from a prompt directly on node add/edit forms.",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^10 || ^11"
+  }
+}
